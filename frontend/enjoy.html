@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed | Tourly</title>
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --success-green: hsl(120, 60%, 40%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+            --gradient-start: hsl(210, 20%, 98%);
+            --gradient-end: hsl(220, 20%, 90%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: var(--bright-navy-blue);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: var(--oxford-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            text-align: center;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        h2 {
+            color: var(--yale-blue);
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        /* Booking Steps - Consistent with other pages */
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--blue-ncs);
+            color: var(--pure-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            border: 2px solid var(--pure-white);
+            transition: all 0.3s ease;
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--blue-ncs);
+        }
+        
+        .step.active .step-number {
+            background-color: var(--oxford-blue);
+            transform: scale(1.1);
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--blue-ncs);
+            z-index: 0;
+            opacity: 0.2;
+        }
+        
+        /* Confirmation Card */
+        .confirmation-card {
+            background-color: var(--pure-white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .confirmation-icon {
+            font-size: 5rem;
+            color: var(--success-green);
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+        
+        .confirmation-message {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--black-coral);
+        }
+        
+        .confirmation-message strong {
+            color: var(--bright-navy-blue);
+        }
+        
+        .booking-details {
+            background-color: var(--soft-white);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+        
+        .detail-item {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            width: 150px;
+            color: var(--oxford-blue);
+        }
+        
+        .detail-value {
+            flex: 1;
+            min-width: 200px;
+            color: var(--black-coral);
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .btn {
+            background-color: var(--blue-ncs);
+            color: var(--pure-white);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--yale-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn:focus {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+            transform: translateY(0);
+        }
+        
+        .btn-print {
+            background-color: var(--spanish-gray);
+        }
+        
+        .btn-print:hover {
+            background-color: hsl(0, 0%, 50%);
+        }
+        
+        /* Next Steps */
+        .next-steps {
+            margin-top: 3rem;
+        }
+        
+        .next-steps h3 {
+            color: var(--oxford-blue);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .next-steps h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        .steps-list {
+            list-style: none;
+            padding: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .steps-list li {
+            padding: 1rem;
+            background-color: var(--pure-white);
+            margin-bottom: 0.75rem;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .steps-list li:hover {
+            transform: translateX(5px);
+        }
+        
+        .steps-list li::before {
+            content: "✓";
+            color: var(--success-green);
+            margin-right: 1rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 3rem 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--blue-ncs);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+        
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            background-color: rgba(62, 146, 204, 0.1);
+            outline: none;
+        }
+        
+        .copyright {
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        /* Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--oxford-blue);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .confirmation-card,
+            .btn:hover,
+            .steps-list li:hover {
+                transform: none;
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .booking-steps {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .step {
+                flex: 0 0 calc(50% - 0.5rem);
+                margin-bottom: 1rem;
+            }
+            
+            .step-line {
+                display: none;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+            
+            .detail-label {
+                width: 100%;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="container">
+        <main id="main-content">
+            <h1>Booking Confirmed!</h1>
+            <h2>Your dream vacation is just around the corner</h2>
+            
+            <div class="booking-steps">
+                <div class="step-line"></div>
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div>Search</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">2</div>
+                    <div>Select</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">3</div>
+                    <div>Book</div>
+                </div>
+                <div class="step active">
+                    <div class="step-number">4</div>
+                    <div>Enjoy</div>
+                </div>
+            </div>
+            
+            <div class="confirmation-card">
+                <div class="confirmation-icon" aria-hidden="true">✓</div>
+                <h2>Thank You for Booking with Tourly!</h2>
+                <div class="confirmation-message">
+                    Your booking for <strong>Paris Romantic Getaway</strong> has been confirmed. We've sent all the details to your email.
+                </div>
+                
+                <div class="booking-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Booking Number:</div>
+                        <div class="detail-value">TLY-2025-789456</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Trip Dates:</div>
+                        <div class="detail-value">Jun 15 - Jun 20, 2025</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Travelers:</div>
+                        <div class="detail-value">2 Adults</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Total Paid:</div>
+                        <div class="detail-value">$1,299.00</div>
+                    </div>
+                </div>
+                
+                <div class="button-group">
+                    <a href="#" class="btn">
+                        <i class="fas fa-file-alt" aria-hidden="true"></i> View Itinerary
+                    </a>
+                    <a href="#" class="btn btn-print">
+                        <i class="fas fa-print" aria-hidden="true"></i> Print Confirmation
+                    </a>
+                </div>
+            </div>
+            
+            <div class="next-steps">
+                <h3>What's Next?</h3>
+                <ul class="steps-list">
+                    <li>You'll receive a detailed itinerary within 24 hours</li>
+                    <li>Our travel concierge will contact you to discuss any special requests</li>
+                    <li>Check your email for important pre-trip information</li>
+                    <li>Download the Tourly app for real-time updates during your trip</li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <a href="index.html">
+                    <i class="fas fa-home" aria-hidden="true"></i> Back to Home
+                </a>
+                <a href="contact.html">
+                    <i class="fas fa-headset" aria-hidden="true"></i> Contact Support
+                </a>
+                <a href="more-destination.html">
+                    <i class="fas fa-suitcase" aria-hidden="true"></i> Browse More Trips
+                </a>
+            </div>
+            
+            <p class="copyright">© 2025 Tourly. All rights reserved. Crafted with <i class="fas fa-heart" aria-hidden="true" style="color: #e74c3c;"></i> for travelers.</p>
+        </main>
+    </div>
+
+    <script>
+        // HCI Enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focus management for better keyboard navigation
+            const mainContent = document.getElementById('main-content');
+            if (mainContent) {
+                mainContent.setAttribute('tabindex', '-1');
+                mainContent.focus();
+            }
+            
+            // Print button functionality
+            const printButton = document.querySelector('.btn-print');
+            if (printButton) {
+                printButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.print();
+                });
+            }
+            
+            // Add keyboard navigation detection
+            document.addEventListener('keyup', function(e) {
+                if (e.key === 'Tab') {
+                    document.body.classList.add('keyboard-nav');
+                }
+            });
+            
+            document.addEventListener('mousedown', function() {
+                document.body.classList.remove('keyboard-nav');
+            });
+        });
+    </script>
+</body>
+</html>

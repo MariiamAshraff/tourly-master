@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>More Destinations | Tourly</title>
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--soft-white);
+            color: var(--bright-navy-blue);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--oxford-blue);
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--black-coral);
+            max-width: 700px;
+            margin: 1rem auto 0;
+            line-height: 1.6;
+        }
+        
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .destination-card {
+            background: var(--pure-white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideUp 0.5s ease forwards;
+            opacity: 0;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .destination-card:hover .card-img img {
+            transform: scale(1.05);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--yale-blue);
+        }
+        
+        .card-content p {
+            color: var(--black-coral);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .card-content a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background: var(--blue-ncs);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            gap: 0.5rem;
+        }
+        
+        .card-content a:hover,
+        .card-content a:focus {
+            background: var(--yale-blue);
+            transform: translateY(-2px);
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Delay animations for each card */
+        .destination-card:nth-child(1) { animation-delay: 0.1s; }
+        .destination-card:nth-child(2) { animation-delay: 0.2s; }
+        .destination-card:nth-child(3) { animation-delay: 0.3s; }
+        .destination-card:nth-child(4) { animation-delay: 0.4s; }
+        .destination-card:nth-child(5) { animation-delay: 0.5s; }
+        .destination-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        /* Back to Home Link */
+        .back-to-home {
+            display: inline-flex;
+            align-items: center;
+            margin-top: 3rem;
+            color: var(--blue-ncs);
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            gap: 0.5rem;
+        }
+        
+        .back-to-home:hover,
+        .back-to-home:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            outline: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .destinations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Discover More Destinations</h1>
+            <p class="subtitle">Explore our curated collection of breathtaking locations around the world. Each destination offers unique experiences waiting to be discovered.</p>
+        </header>
+        
+        <div class="destinations-grid">
+            <!-- Destination 1 - Santorini -->
+            <div class="destination-card" tabindex="0">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                         alt="Whitewashed houses with blue domes in Santorini overlooking the Aegean Sea">
+                </div>
+                <div class="card-content">
+                    <h3>Santorini, Greece</h3>
+                    <p>Whitewashed houses with blue domes overlooking the Aegean Sea. Perfect for romantic getaways and stunning sunsets.</p>
+                    <a href="santinori-details.html">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Explore
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Destination 2 - Tokyo -->
+            <div class="destination-card" tabindex="0">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                         alt="Tokyo cityscape with neon lights and bustling streets">
+                </div>
+                <div class="card-content">
+                    <h3>Tokyo, Japan</h3>
+                    <p>Ancient temples, traditional tea houses, and cherry blossoms. Experience the heart of Japanese culture.</p>
+                    <a href="tokyo-details.html">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Explore
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Destination 3 - Paris -->
+            <div class="destination-card" tabindex="0">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                         alt="Eiffel Tower in Paris during sunset">
+                </div>
+                <div class="card-content">
+                    <h3>Paris, France</h3>
+                    <p>The city of love, art, and gastronomy. From the Eiffel Tower to charming cafés, Paris never disappoints.</p>
+                    <a href="paris-details.html">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Explore
+                    </a>
+                </div>
+            </div>
+
+            <!-- Destination 4 - Bali -->
+            <div class="destination-card" tabindex="0">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                         alt="Tropical beach in Bali with turquoise waters">
+                </div>                
+                <div class="card-content">
+                    <h3>Bali, Indonesia</h3>
+                    <p>Tropical paradise with lush jungles, volcanic mountains, and iconic rice terraces. A perfect blend of adventure and relaxation.</p>
+                    <a href="bali-details.html">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Explore
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Destination 5 - New York -->
+            <div class="destination-card" tabindex="0">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1503917988258-f87a78e3c995?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                         alt="New York City skyline at dusk">
+                </div>
+                <div class="card-content">
+                    <h3>New York, USA</h3>
+                    <p>The city that never sleeps. Explore world-famous landmarks, Broadway shows, and diverse neighborhoods.</p>
+                    <a href="newyork-details.html">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Explore
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Destination 6 - Rome -->
+            <div class="destination-card" tabindex="0">
+                <div class="card-img">
+                    <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+                         alt="Colosseum in Rome at golden hour">
+                </div>
+                <div class="card-content">
+                    <h3>Rome, Italy</h3>
+                    <p>Walk through history in the Eternal City. From the Colosseum to authentic pasta, Rome is a feast for all senses.</p>
+                    <a href="rome-details.html">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i> Explore
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-to-home">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Home
+        </a>
+    </div>
+</body>
+</html>

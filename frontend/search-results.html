@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results | Tourly</title>
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --success-green: hsl(120, 60%, 40%);
+            --error-red: hsl(0, 70%, 50%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--soft-white);
+            color: var(--bright-navy-blue);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: var(--oxford-blue);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        h2 {
+            color: var(--yale-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .budget-info {
+            background-color: var(--pure-white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .budget-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .budget-item strong {
+            color: var(--bright-navy-blue);
+        }
+        
+        .package-card {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .package-title {
+            color: var(--oxford-blue);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .package-details {
+            color: var(--black-coral);
+            margin-bottom: 1rem;
+        }
+        
+        .package-price {
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--blue-ncs);
+        }
+        
+        .budget-status {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .within-budget {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success-green);
+        }
+        
+        .above-budget {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--error-red);
+        }
+        
+        .package-features {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        .package-features li {
+            margin-bottom: 0.5rem;
+            color: var(--black-coral);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn:focus {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+        
+        .btn-primary {
+            background-color: var(--blue-ncs);
+            color: var(--pure-white);
+            border: none;
+        }
+        
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: var(--yale-blue);
+        }
+        
+        .btn-secondary {
+            background-color: var(--pure-white);
+            color: var(--blue-ncs);
+            border: 2px solid var(--blue-ncs);
+        }
+        
+        .btn-secondary:hover, .btn-secondary:focus {
+            background-color: rgba(62, 146, 204, 0.1);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--blue-ncs);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            padding: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover, .footer-links a:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            outline: none;
+        }
+        
+        .copyright {
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .budget-info {
+                flex-direction: column;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            
+            .package-card:hover {
+                transform: none;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>We found these options matching your criteria</h1>
+        
+        <div class="budget-info">
+            <div class="budget-item">
+                <p><strong>Your Budget:</strong> $2,000</p>
+            </div>
+            <div class="budget-item">
+                <p><strong>Showing:</strong> <span id="package-count">3 packages</span> (<span id="within-budget-count">2</span> within your budget)</p>
+            </div>
+        </div>
+        
+        <div id="packages-container">
+            <!-- Packages will be dynamically inserted here -->
+        </div>
+        
+        <div class="footer-links">
+            <a href="book-now.html">
+                <i class="fas fa-search" aria-hidden="true"></i> Modify Search
+            </a>
+            <a href="contact.html">
+                <i class="fas fa-headset" aria-hidden="true"></i> Contact Support
+            </a>
+        </div>
+        
+        <p class="copyright">© 2025 Tourly. All rights reserved. Crafted with <i class="fas fa-heart" aria-hidden="true" style="color: #e74c3c;"></i> for travelers.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get destination from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const destination = urlParams.get('destination') || 'paris';
+            const budget = urlParams.get('budget') || 2000;
+            
+            // Update budget display
+            document.querySelector('.budget-item strong').textContent = `$${budget.toLocaleString()}`;
+            
+            // Define packages for each destination
+            const packages = {
+                'paris': [
+                    {
+                        title: "Paris Romantic Getaway",
+                        details: "5 days / 4 nights | Flight + Hotel",
+                        price: 1299,
+                        features: [
+                            "Luxury hotel in city center",
+                            "Breakfast included",
+                            "Airport transfers",
+                            "Eiffel Tower tickets"
+                        ]
+                    },
+                    {
+                        title: "Paris Budget Explorer",
+                        details: "4 days / 3 nights | Flight + Hotel",
+                        price: 899,
+                        features: [
+                            "3-star hotel",
+                            "Breakfast included",
+                            "Metro passes",
+                            "City map guide"
+                        ]
+                    },
+                    {
+                        title: "Paris Luxury Experience",
+                        details: "7 days / 6 nights | First Class Flight + 5-star Hotel",
+                        price: 3499,
+                        features: [
+                            "5-star hotel with Eiffel Tower view",
+                            "All meals included",
+                            "Private chauffeur",
+                            "VIP access to attractions"
+                        ]
+                    }
+                ],
+                'new-york': [
+                    {
+                        title: "New York City Adventure",
+                        details: "5 days / 4 nights | Flight + Hotel",
+                        price: 1499,
+                        features: [
+                            "Times Square hotel",
+                            "Broadway show tickets",
+                            "Statue of Liberty tour",
+                            "Unlimited metro card"
+                        ]
+                    },
+                    {
+                        title: "NYC Budget Explorer",
+                        details: "4 days / 3 nights | Flight + Hotel",
+                        price: 999,
+                        features: [
+                            "Midtown hotel",
+                            "Hop-on hop-off bus tour",
+                            "Central Park bike rental",
+                            "Empire State Building tickets"
+                        ]
+                    }
+                ],
+                'tokyo': [
+                    {
+                        title: "Tokyo Cultural Experience",
+                        details: "6 days / 5 nights | Flight + Hotel",
+                        price: 1799,
+                        features: [
+                            "Traditional ryokan stay",
+                            "Tsukiji fish market tour",
+                            "Sumo wrestling tickets",
+                            "Shinkansen bullet train pass"
+                        ]
+                    },
+                    {
+                        title: "Tokyo Modern Adventure",
+                        details: "5 days / 4 nights | Flight + Hotel",
+                        price: 1599,
+                        features: [
+                            "Shibuya district hotel",
+                            "Robot restaurant show",
+                            "Akihabara shopping tour",
+                            "Disneyland Tokyo tickets"
+                        ]
+                    }
+                ],
+                'rome': [
+                    {
+                        title: "Rome Historical Tour",
+                        details: "5 days / 4 nights | Flight + Hotel",
+                        price: 1399,
+                        features: [
+                            "Centrally located hotel",
+                            "Colosseum guided tour",
+                            "Vatican City access",
+                            "Roman Forum tickets"
+                        ]
+                    },
+                    {
+                        title: "Rome & Florence Combo",
+                        details: "7 days / 6 nights | Flight + Hotels",
+                        price: 1999,
+                        features: [
+                            "Hotels in both cities",
+                            "High-speed train between cities",
+                            "All major attraction tickets",
+                            "Gondola ride in Venice"
+                        ]
+                    }
+                ],
+                'bali': [
+                    {
+                        title: "Bali Tropical Paradise",
+                        details: "7 days / 6 nights | Flight + Resort",
+                        price: 1699,
+                        features: [
+                            "Beachfront villa",
+                            "Daily breakfast",
+                            "Spa credit",
+                            "Island hopping tour"
+                        ]
+                    },
+                    {
+                        title: "Bali Luxury Retreat",
+                        details: "8 days / 7 nights | Flight + 5-star Resort",
+                        price: 2499,
+                        features: [
+                            "Private pool villa",
+                            "All meals included",
+                            "Private driver",
+                            "Volcano sunrise trek"
+                        ]
+                    }
+                ]
+            };
+            
+            // Get packages for selected destination
+            const destinationPackages = packages[destination] || packages['paris'];
+            const container = document.getElementById('packages-container');
+            let withinBudgetCount = 0;
+            
+            // Generate package cards
+            destinationPackages.forEach(pkg => {
+                const isWithinBudget = pkg.price <= budget;
+                if (isWithinBudget) withinBudgetCount++;
+                
+                const packageCard = document.createElement('div');
+                packageCard.className = 'package-card';
+                packageCard.innerHTML = `
+                    <h2 class="package-title">${pkg.title}</h2>
+                    <p class="package-details">${pkg.details}</p>
+                    <p class="package-price">$${pkg.price.toLocaleString()} <span class="budget-status ${isWithinBudget ? 'within-budget' : 'above-budget'}">${isWithinBudget ? 'Within Budget' : 'Above Budget'}</span></p>
+                    <ul class="package-features">
+                        ${pkg.features.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                    <div class="button-group">
+                        <a href="select.html?package=${encodeURIComponent(pkg.title.toLowerCase().replace(/\s+/g, '-'))}&price=${pkg.price}&destination=${destination}" class="btn btn-primary">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i> Select Package
+                        </a>
+                        ${!isWithinBudget ? `
+                        <a href="book-now.html?budget=${pkg.price + 500}&destination=${destination}" class="btn btn-secondary">
+                            <i class="fas fa-piggy-bank" aria-hidden="true"></i> Increase Budget to $${(pkg.price + 500).toLocaleString()}
+                        </a>
+                        ` : ''}
+                    </div>
+                `;
+                container.appendChild(packageCard);
+            });
+            
+            // Update package counts
+            document.getElementById('package-count').textContent = `${destinationPackages.length} packages`;
+            document.getElementById('within-budget-count').textContent = withinBudgetCount;
+            
+            // Update page title based on destination
+            const destinationNames = {
+                'paris': 'Paris',
+                'new-york': 'New York',
+                'tokyo': 'Tokyo',
+                'rome': 'Rome',
+                'bali': 'Bali'
+            };
+            document.title = `${destinationNames[destination] || 'Paris'} Packages | Tourly`;
+            document.querySelector('h1').textContent = `We found these ${destinationNames[destination] || 'Paris'} options matching your criteria`;
+        });
+    </script>
+</body>
+</html>

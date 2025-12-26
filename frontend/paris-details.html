@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paris Romantic Escape | Tourly Travel</title>
+    <meta name="description" content="5-day Parisian getaway exploring iconic landmarks, romantic spots, and hidden gems. Book your City of Lights experience today.">
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--bright-navy-blue);
+            line-height: 1.6;
+            background-color: var(--soft-white);
+        }
+        
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--blue-ncs);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Hero Section with HCI improvements */
+        .hero-section {
+            position: relative;
+            height: auto;
+            min-height: 80vh;
+            max-height: 1200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(0.85) contrast(1.05);
+            alt: "Eiffel Tower at sunset with Paris cityscape";
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                        rgba(20, 50, 93, 0.5) 0%, 
+                        rgba(8, 37, 78, 0.3) 100%);
+            z-index: 2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 1200px;
+            width: 90%;
+            padding: 2.5rem;
+            margin: 4rem auto;
+            text-align: center;
+            color: var(--pure-white);
+            background-color: rgba(8, 37, 78, 0.2);
+            backdrop-filter: blur(3px);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        /* Typography with better readability */
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        
+        .price-tag {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--pure-white);
+            font-weight: 700;
+            margin: 2rem 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .price-tag span {
+            font-size: 0.6em;
+            font-weight: 400;
+        }
+        
+        /* Main Content Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* Section Styling with clear visual hierarchy */
+        .section-title {
+            color: var(--oxford-blue);
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Cards with clear affordance */
+        .trip-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .highlight-card {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .highlight-card:hover, 
+        .highlight-card:focus-within {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            outline: var(--focus-outline);
+        }
+        
+        .highlight-card h3 {
+            color: var(--yale-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .highlight-card i {
+            color: var(--blue-ncs);
+            font-size: 1.5rem;
+        }
+        
+        /* Package details with clear information architecture */
+        .package-details {
+            background-color: var(--pure-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin: 3rem 0;
+        }
+        
+        .detail-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .detail-section h3 {
+            color: var(--oxford-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--blue-ncs);
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--bright-navy-blue);
+        }
+        
+        .detail-value {
+            color: var(--black-coral);
+            text-align: right;
+            max-width: 60%;
+        }
+        
+        .price-note {
+            text-align: center;
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            margin: -1rem 0 2rem;
+        }
+        
+        /* Buttons with clear affordance and feedback */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            gap: 0.5rem;
+            min-width: 180px;
+        }
+        
+        .btn:focus {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+        
+        .btn-primary {
+            background-color: var(--blue-ncs);
+            color: white;
+            border: 2px solid var(--blue-ncs);
+        }
+        
+        .btn-primary:hover, 
+        .btn-primary:focus {
+            background-color: var(--yale-blue);
+            border-color: var(--yale-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--blue-ncs);
+            color: var(--blue-ncs);
+        }
+        
+        .btn-outline:hover,
+        .btn-outline:focus {
+            background-color: rgba(62, 146, 204, 0.1);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer navigation */
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 4rem 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--blue-ncs);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            padding: 0.5rem;
+        }
+        
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            outline: none;
+        }
+        
+        .copyright {
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 70vh;
+            }
+            
+            .hero-content {
+                padding: 1.5rem;
+                margin: 2rem auto;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .package-details {
+                padding: 1.5rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .detail-value {
+                text-align: left;
+                max-width: 100%;
+            }
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+             alt="Eiffel Tower at sunset with Paris cityscape" 
+             class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="hero-heading">Paris: City of Love & Lights</h1>
+            <p>Experience 5 days of romance, culture, and iconic landmarks in the world's most beautiful city</p>
+            <div class="price-tag">$1,299 <span>per person</span></div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <main id="main-content">
+        <div class="container">
+            <section aria-labelledby="experience-heading">
+                <h2 id="experience-heading" class="section-title">Your Parisian Experience</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 2.5rem; color: var(--black-coral);">
+                    Fall in love with Paris through this carefully curated 5-day journey featuring its most romantic spots, world-famous landmarks, and hidden gems.
+                </p>
+                
+                <div class="trip-highlights">
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-hotel" aria-hidden="true"></i> Boutique Stay</h3>
+                        <p>4 nights in a charming hotel in the 7th arrondissement, just steps from the Eiffel Tower</p>
+                    </div>
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-utensils" aria-hidden="true"></i> Gourmet Dining</h3>
+                        <p>Daily breakfast plus a romantic Seine River dinner cruise with champagne</p>
+                    </div>
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-landmark" aria-hidden="true"></i> Iconic Art</h3>
+                        <p>Skip-the-line access to Louvre Museum and Musée d'Orsay</p>
+                    </div>
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-heart" aria-hidden="true"></i> Romantic Moments</h3>
+                        <p>Sunset at Trocadéro, Montmartre strolls, and Eiffel Tower summit access</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="itinerary" aria-labelledby="itinerary-heading">
+                <div class="package-details">
+                    <h2 id="itinerary-heading" class="section-title">Tour Details</h2>
+                    
+                    <div class="detail-section" aria-labelledby="daily-itinerary-heading">
+                        <h3 id="daily-itinerary-heading">Daily Itinerary</h3>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 1: Arrival in Paris</div>
+                            <div class="detail-value">Airport transfer · Hotel check-in · Evening Seine River cruise with Eiffel Tower views</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 2: Art & History</div>
+                            <div class="detail-value">Louvre Museum guided tour · Tuileries Garden · Evening in Saint-Germain-des-Prés</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 3: Romantic Paris</div>
+                            <div class="detail-value">Eiffel Tower summit visit · Champ de Mars picnic · Montmartre walking tour · Sacré-Cœur sunset</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 4: Hidden Treasures</div>
+                            <div class="detail-value">Le Marais district · Notre-Dame area · Île Saint-Louis · Latin Quarter exploration</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 5: Departure</div>
+                            <div class="detail-value">Morning at leisure for last-minute shopping · Airport transfer with Parisian farewell</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section" aria-labelledby="pricing-heading">
+                        <h3 id="pricing-heading">Pricing Details</h3>
+                        <div class="detail-item">
+                            <div class="detail-label">Base Package (double occupancy)</div>
+                            <div class="detail-value">$1,099</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Single Supplement</div>
+                            <div class="detail-value">+$350</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Peak Season Surcharge (Jun-Aug)</div>
+                            <div class="detail-value">+$250</div>
+                        </div>
+                        <div class="detail-item" style="border-top: 2px solid var(--blue-ncs); padding-top: 1.5rem;">
+                            <div class="detail-label" style="font-weight: bold; color: var(--oxford-blue);">Total Price</div>
+                            <div class="detail-value" style="font-weight: bold; color: var(--blue-ncs);">$1,299</div>
+                        </div>
+                    </div>
+                    
+                    <div class="price-note">*Price shown is for shoulder season (April-May, September-October). Flights included from major European airports.</div>
+                    
+                    <div class="btn-group">
+                        <a href="book.html?destination=paris" class="btn btn-primary" aria-label="Reserve your Paris romantic escape package">
+                            <i class="fas fa-calendar-check" aria-hidden="true"></i> Reserve Your Spot
+                        </a>
+                        <a href="contact.html" class="btn btn-outline" aria-label="Contact us with questions about Paris tour">
+                            <i class="fas fa-question-circle" aria-hidden="true"></i> Have Questions?
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <footer>
+                <nav aria-label="Footer navigation">
+                    <div class="footer-links">
+                        <a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
+                        <a href="more-destination.html"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> All Destinations</a>
+                       
+                    </div>
+                </nav>
+                <p class="copyright">© 2025 Tourly. All rights reserved. Crafted with <i class="fas fa-heart" aria-hidden="true" style="color: #e74c3c;"></i> for travelers.</p>
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

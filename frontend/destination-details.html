@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourly - Paris Romantic Getaway</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            color: #3498db;
+            font-size: 1.8rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .trip-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .highlight-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .highlight-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .price-tag {
+            font-size: 1.8rem;
+            color: #3498db;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        
+        .package-details {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+        }
+        
+        .detail-section {
+            margin-bottom: 30px;
+        }
+        
+        .detail-section h3 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .detail-value {
+            color: #7f8c8d;
+        }
+        
+        .btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+        
+        .btn-outline:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0 20px;
+        }
+        
+        .footer-links a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Paris Romantic Getaway</h1>
+        <p style="font-size: 1.2rem; color: #7f8c8d;">5 days / 4 nights in the City of Love</p>
+        
+        <img src="https://images.unsplash.com/photo-1431274172761-fca41d930114?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Paris Eiffel Tower" class="hero-image">
+        
+        <div class="price-tag">$1,299 per person</div>
+        
+        <div class="trip-highlights">
+            <div class="highlight-card">
+                <h3><i class="fas fa-hotel" style="color: #3498db;"></i> Accommodation</h3>
+                <p>4 nights in a luxury hotel with Eiffel Tower view</p>
+            </div>
+            <div class="highlight-card">
+                <h3><i class="fas fa-utensils" style="color: #3498db;"></i> Meals</h3>
+                <p>Daily breakfast included</p>
+            </div>
+            <div class="highlight-card">
+                <h3><i class="fas fa-plane" style="color: #3498db;"></i> Flights</h3>
+                <p>Round-trip economy class</p>
+            </div>
+            <div class="highlight-card">
+                <h3><i class="fas fa-map-marked-alt" style="color: #3498db;"></i> Experiences</h3>
+                <p>Eiffel Tower tickets + Seine River cruise</p>
+            </div>
+        </div>
+        
+        <div class="package-details">
+            <div class="detail-section">
+                <h3>Itinerary</h3>
+                <div class="detail-item">
+                    <div class="detail-label">Day 1: Arrival</div>
+                    <div class="detail-value">Airport transfer, hotel check-in, free evening</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Day 2: City Tour</div>
+                    <div class="detail-value">Eiffel Tower, Champs-Élysées, Louvre Museum</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Day 3: Free Day</div>
+                    <div class="detail-value">Optional Montmartre & Sacré-Cœur tour</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Day 4: Seine Cruise</div>
+                    <div class="detail-value">Evening cruise with dinner</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Day 5: Departure</div>
+                    <div class="detail-value">Airport transfer</div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Pricing Details</h3>
+                <div class="detail-item">
+                    <div class="detail-label">Base Package</div>
+                    <div class="detail-value">$1,099</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Taxes & Fees</div>
+                    <div class="detail-value">$200</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label" style="font-weight: bold;">Total Price</div>
+                    <div class="detail-value" style="font-weight: bold; color: #3498db;">$1,299</div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Hotel Options</h3>
+                <div class="detail-item">
+                    <div class="detail-label">Standard Room</div>
+                    <div class="detail-value">Included</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Deluxe Room</div>
+                    <div class="detail-value">+$150 per person</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Junior Suite</div>
+                    <div class="detail-value">+$300 per person</div>
+                </div>
+            </div>
+            
+            <div class="detail-section">
+                <h3>Available Upgrades</h3>
+                <div class="detail-item">
+                    <div class="detail-label">Business Class Flight</div>
+                    <div class="detail-value">+$500 per person</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Private Guided Tours</div>
+                    <div class="detail-value">+$200 per tour</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">Travel Insurance</div>
+                    <div class="detail-value">+$99 per person</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="btn-group">
+            <a href="book.html" class="btn">Book Now</a>
+            <a href="index.html" class="btn btn-outline">Back to Packages</a>
+        </div>
+        
+        <div class="footer-links">
+            <a href="index.html">Back to Home</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+        
+        <p class="copyright">© 2025 Tourly. All rights reserved.</p>
+    </div>
+</body>
+</html>

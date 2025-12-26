@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santorini Dream Escape | Tourly Travel</title>
+    <meta name="description" content="5-day Santorini adventure exploring whitewashed streets and volcanic landscapes. Book your Greek island getaway today.">
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--bright-navy-blue);
+            line-height: 1.6;
+            background-color: var(--soft-white);
+        }
+        
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--blue-ncs);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Hero Section with HCI improvements */
+        .hero-section {
+            position: relative;
+            height: auto;
+            min-height: 80vh;
+            max-height: 1200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            filter: brightness(0.85) contrast(1.05);
+            alt: "Charming Santorini street with white buildings and blue accents winding through the island";
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                        rgba(20, 50, 93, 0.5) 0%, 
+                        rgba(8, 37, 78, 0.3) 100%);
+            z-index: 2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 1200px;
+            width: 90%;
+            padding: 2.5rem;
+            margin: 4rem auto;
+            text-align: center;
+            color: var(--pure-white);
+            background-color: rgba(8, 37, 78, 0.2);
+            backdrop-filter: blur(3px);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        
+        /* Typography with better readability */
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            font-weight: 300;
+        }
+        
+        .price-tag {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--pure-white);
+            font-weight: 700;
+            margin: 2rem 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .price-tag span {
+            font-size: 0.6em;
+            font-weight: 400;
+        }
+        
+        /* Main Content Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        /* Section Styling with clear visual hierarchy */
+        .section-title {
+            color: var(--oxford-blue);
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+        
+        /* Cards with clear affordance */
+        .trip-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .highlight-card {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .highlight-card:hover, 
+        .highlight-card:focus-within {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            outline: var(--focus-outline);
+        }
+        
+        .highlight-card h3 {
+            color: var(--yale-blue);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .highlight-card i {
+            color: var(--blue-ncs);
+            font-size: 1.5rem;
+        }
+        
+        /* Package details with clear information architecture */
+        .package-details {
+            background-color: var(--pure-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin: 3rem 0;
+        }
+        
+        .detail-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .detail-section h3 {
+            color: var(--oxford-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--blue-ncs);
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: var(--bright-navy-blue);
+        }
+        
+        .detail-value {
+            color: var(--black-coral);
+            text-align: right;
+            max-width: 60%;
+        }
+        
+        .price-note {
+            text-align: center;
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            margin: -1rem 0 2rem;
+        }
+        
+        /* Buttons with clear affordance and feedback */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            gap: 0.5rem;
+            min-width: 180px;
+        }
+        
+        .btn:focus {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+        
+        .btn-primary {
+            background-color: var(--blue-ncs);
+            color: white;
+            border: 2px solid var(--blue-ncs);
+        }
+        
+        .btn-primary:hover, 
+        .btn-primary:focus {
+            background-color: var(--yale-blue);
+            border-color: var(--yale-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--blue-ncs);
+            color: var(--blue-ncs);
+        }
+        
+        .btn-outline:hover,
+        .btn-outline:focus {
+            background-color: rgba(62, 146, 204, 0.1);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer navigation */
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 4rem 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--blue-ncs);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            padding: 0.5rem;
+        }
+        
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            outline: none;
+        }
+        
+        .copyright {
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 70vh;
+            }
+            
+            .hero-content {
+                padding: 1.5rem;
+                margin: 2rem auto;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .package-details {
+                padding: 1.5rem;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .detail-value {
+                text-align: left;
+                max-width: 100%;
+            }
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" 
+             alt="Charming Santorini street with white buildings and blue accents winding through the island" 
+             class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="hero-heading">Santorini: Whitewashed Wonders</h1>
+            <p>Explore 5 days of iconic streets, volcanic beaches, and breathtaking sunsets in Greece's most picturesque island</p>
+            <div class="price-tag">$1,199 <span>per person</span></div>
+        </div>
+    </section>
+    
+    <!-- Main Content -->
+    <main id="main-content">
+        <div class="container">
+            <section aria-labelledby="experience-heading">
+                <h2 id="experience-heading" class="section-title">Your Santorini Experience</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 2.5rem; color: var(--black-coral);">
+                    Wander through postcard-perfect streets, discover hidden alleyways, and experience Santorini's breathtaking natural landmarks on this immersive 5-day journey.
+                </p>
+                
+                <div class="trip-highlights">
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-hotel" aria-hidden="true"></i> Authentic Stay</h3>
+                        <p>4 nights in a traditional cave house in Oia with caldera views and private terrace</p>
+                    </div>
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-utensils" aria-hidden="true"></i> Local Flavors</h3>
+                        <p>Daily breakfast plus 3 dinners featuring Santorini cherry tomatoes and fava beans</p>
+                    </div>
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Guided Explorations</h3>
+                        <p>Walking tours through Fira and Oia's most photogenic streets and hidden pathways</p>
+                    </div>
+                    <div class="highlight-card" tabindex="0">
+                        <h3><i class="fas fa-mountain" aria-hidden="true"></i> Natural Wonders</h3>
+                        <p>Visits to Red Beach, volcanic hot springs, and Santorini's highest point at Profitis Ilias</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="itinerary" aria-labelledby="itinerary-heading">
+                <div class="package-details">
+                    <h2 id="itinerary-heading" class="section-title">Tour Details</h2>
+                    
+                    <div class="detail-section" aria-labelledby="daily-itinerary-heading">
+                        <h3 id="daily-itinerary-heading">Daily Itinerary</h3>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 1: Arrival & Orientation</div>
+                            <div class="detail-value">Airport transfer · Sunset walk through Fira's backstreets · Welcome dinner with caldera views</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 2: Iconic Streets</div>
+                            <div class="detail-value">Morning photography tour of Oia's alleyways · Afternoon exploration of Pyrgos village's medieval streets</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 3: Natural Landmarks</div>
+                            <div class="detail-value">Red Beach exploration · Boat trip to volcanic islands · Swimming in natural hot springs</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 4: Hidden Gems</div>
+                            <div class="detail-value">Morning in Megalochori's labyrinthine streets · Sunset at Skaros Rock · Farewell dinner</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Day 5: Departure</div>
+                            <div class="detail-value">Final stroll through Imerovigli's scenic pathways · Airport transfer</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section" aria-labelledby="pricing-heading">
+                        <h3 id="pricing-heading">Pricing Details</h3>
+                        <div class="detail-item">
+                            <div class="detail-label">Base Package (double occupancy)</div>
+                            <div class="detail-value">$999</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Single Supplement</div>
+                            <div class="detail-value">+$300</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Peak Season Surcharge (Jun-Aug)</div>
+                            <div class="detail-value">+$200</div>
+                        </div>
+                        <div class="detail-item" style="border-top: 2px solid var(--blue-ncs); padding-top: 1.5rem;">
+                            <div class="detail-label" style="font-weight: bold; color: var(--oxford-blue);">Total Price</div>
+                            <div class="detail-value" style="font-weight: bold; color: var(--blue-ncs);">$1,199</div>
+                        </div>
+                    </div>
+                    
+                    <div class="price-note">*Price shown is for shoulder season (April-May, September-October). Flights not included.</div>
+                    
+                    <div class="btn-group">
+                        <a href="book.html?destination=santorini" class="btn btn-primary" aria-label="Reserve your Santorini adventure package">
+                            <i class="fas fa-calendar-check" aria-hidden="true"></i> Reserve Your Spot
+                        </a>
+                        <a href="contact.html" class="btn btn-outline" aria-label="Contact us with questions about Santorini tour">
+                            <i class="fas fa-question-circle" aria-hidden="true"></i> Have Questions?
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <footer>
+                <nav aria-label="Footer navigation">
+                    <div class="footer-links">
+                        <a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
+                        <a href="more-destination.html"><i class="fas fa-map-marked-alt" aria-hidden="true"></i> All Destinations</a>
+                        
+                </nav>
+                <p class="copyright">© 2025 Tourly. All rights reserved. Crafted with <i class="fas fa-heart" aria-hidden="true" style="color: #e74c3c;"></i> for travelers.</p>
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

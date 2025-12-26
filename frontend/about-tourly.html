@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourly - Your Travel Companion</title>
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+            --gradient-start: hsl(210, 20%, 98%);
+            --gradient-end: hsl(220, 20%, 90%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: var(--bright-navy-blue);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: var(--oxford-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        h2 {
+            color: var(--yale-blue);
+            font-size: 1.8rem;
+            margin: 2rem 0 1.5rem;
+            position: relative;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        h3 {
+            color: var(--oxford-blue);
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--black-coral);
+            max-width: 75ch;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-item {
+            background-color: var(--pure-white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-item:focus-within {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+        
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--blue-ncs), transparent);
+            margin: 3rem 0;
+            opacity: 0.3;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--blue-ncs);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+        
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            background-color: rgba(62, 146, 204, 0.1);
+            outline: none;
+        }
+        
+        .copyright {
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Focus styles */
+        a:focus-visible,
+        button:focus-visible,
+        .feature-item:focus-visible {
+            outline: var(--focus-outline);
+            outline-offset: 2px;
+        }
+        
+        /* Skip link for keyboard users */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--oxford-blue);
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .feature-item:hover {
+                transform: none;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <div class="container">
+        <main id="main-content">
+            <h1>Welcome to Tourly</h1>
+            
+            <p>Tourly is your one-stop destination for exploring the world with ease. We offer personalized travel packages, expert recommendations, and an intuitive platform to help you plan the perfect journey. Whether you're looking for adventure, relaxation, or cultural experiences, Tourly is here to make your travel dreams come true.</p>
+            
+            <h2>Why Choose Tourly?</h2>
+            
+            <div class="features">
+                <div class="feature-item" tabindex="0">
+                    <h3><i class="fas fa-suitcase" aria-hidden="true"></i> Personalized Packages</h3>
+                    <p>Custom-tailored trips for every type of traveler.</p>
+                </div>
+                
+                <div class="feature-item" tabindex="0">
+                    <h3><i class="fas fa-map-marked-alt" aria-hidden="true"></i> Expert Travel Guides</h3>
+                    <p>Recommendations from experienced travel professionals</p>
+                </div>
+                
+                <div class="feature-item" tabindex="0">
+                    <h3><i class="fas fa-calendar-check" aria-hidden="true"></i> Seamless Booking</h3>
+                    <p>Book flights, hotels and excursions easily through our platform.</p>
+                </div>
+                
+                <div class="feature-item" tabindex="0">
+                    <h3><i class="fas fa-headset" aria-hidden="true"></i> Customer Support</h3>
+                    <p>24/7 assistance for all your travel needs.</p>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <div class="footer-links">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Back
+                </a>
+                <a href="contact.html">
+                    <i class="fas fa-envelope" aria-hidden="true"></i> Contact Us
+                </a>
+            </div>
+            
+            <p class="copyright">© 2025 Tourly. All rights reserved. Crafted with <i class="fas fa-heart" aria-hidden="true" style="color: #e74c3c;"></i> for travelers.</p>
+        </main>
+    </div>
+
+    <script>
+        // HCI Enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focus management for feature items
+            const featureItems = document.querySelectorAll('.feature-item');
+            
+            featureItems.forEach(item => {
+                item.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        // In a real implementation, this would navigate to relevant content
+                        console.log('Feature selected:', item.textContent.trim());
+                    }
+                });
+            });
+            
+            // Add focus styles for keyboard navigation
+            document.addEventListener('keyup', function(e) {
+                if (e.key === 'Tab') {
+                    document.body.classList.add('keyboard-nav');
+                }
+            });
+            
+            document.addEventListener('mousedown', function() {
+                document.body.classList.remove('keyboard-nav');
+            });
+        });
+    </script>
+</body>
+</html>

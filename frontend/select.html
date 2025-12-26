@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Package | Tourly</title>
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --success-green: hsl(120, 60%, 40%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--soft-white);
+            color: var(--bright-navy-blue);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: var(--oxford-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        h2 {
+            color: var(--yale-blue);
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        h3 {
+            color: var(--bright-navy-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: var(--blue-ncs);
+            color: var(--pure-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            border: 2px solid var(--pure-white);
+            transition: all 0.3s ease;
+        }
+        
+        .step.completed .step-number {
+            background-color: var(--blue-ncs);
+        }
+        
+        .step.active .step-number {
+            background-color: var(--oxford-blue);
+            transform: scale(1.1);
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--blue-ncs);
+            z-index: 0;
+            opacity: 0.2;
+        }
+        
+        .package-summary {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .summary-title {
+            font-size: 1.8rem;
+            color: var(--oxford-blue);
+            margin: 0;
+        }
+        
+        .summary-price {
+            font-size: 1.8rem;
+            color: var(--blue-ncs);
+            font-weight: bold;
+        }
+        
+        .summary-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-group h3 {
+            color: var(--yale-blue);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--blue-ncs);
+            padding-bottom: 0.3rem;
+            display: inline-block;
+        }
+        
+        .detail-group p {
+            margin: 0.5rem 0;
+            color: var(--black-coral);
+        }
+        
+        .budget-comparison {
+            background-color: rgba(62, 146, 204, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .budget-item {
+            text-align: center;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .budget-label {
+            font-size: 0.9rem;
+            color: var(--black-coral);
+        }
+        
+        .budget-amount {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0.3rem;
+        }
+        
+        .budget-your {
+            color: var(--bright-navy-blue);
+        }
+        
+        .budget-package {
+            color: var(--blue-ncs);
+        }
+        
+        .budget-difference {
+            color: var(--success-green);
+        }
+        
+        .booking-form {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--bright-navy-blue);
+        }
+        
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--spanish-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            background-color: var(--pure-white);
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: var(--focus-outline);
+            border-color: var(--blue-ncs);
+        }
+        
+        .btn {
+            background-color: var(--blue-ncs);
+            color: var(--pure-white);
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover, .btn:focus {
+            background-color: var(--yale-blue);
+            transform: translateY(-2px);
+            outline: none;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--blue-ncs);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            padding: 0.5rem;
+        }
+        
+        .footer-links a:hover, .footer-links a:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            outline: none;
+        }
+        
+        .copyright {
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .booking-steps {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .step {
+                flex: 0 0 calc(50% - 0.5rem);
+                margin-bottom: 1rem;
+            }
+            
+            .step-line {
+                display: none;
+            }
+            
+            .summary-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .summary-title, .summary-price {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            
+            .btn:hover, .btn:focus {
+                transform: none;
+            }
+            
+            .step.active .step-number {
+                transform: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Confirm Your Selection</h1>
+        <h2>Review your package details</h2>
+        
+        <div class="booking-steps">
+            <div class="step-line"></div>
+            <div class="step completed">
+                <div class="step-number">1</div>
+                <div>Search</div>
+            </div>
+            <div class="step active">
+                <div class="step-number">2</div>
+                <div>Select</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>Book</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>Enjoy</div>
+            </div>
+        </div>
+        
+        <div class="package-summary">
+            <div class="summary-header">
+                <h3 class="summary-title">Paris Romantic Getaway</h3>
+                <div class="summary-price">$1,299</div>
+            </div>
+            
+            <div class="summary-details">
+                <div class="detail-group">
+                    <h3>Trip Details</h3>
+                    <p><strong>Dates:</strong> Jun 15 - Jun 20, 2025</p>
+                    <p><strong>Travelers:</strong> 2 Adults</p>
+                    <p><strong>Package Type:</strong> Vacation</p>
+                </div>
+                
+                <div class="detail-group">
+                    <h3>Included</h3>
+                    <p>• Luxury hotel in city center</p>
+                    <p>• Breakfast included</p>
+                    <p>• Airport transfers</p>
+                    <p>• Eiffel Tower tickets</p>
+                </div>
+            </div>
+            
+            <div class="budget-comparison">
+                <div class="budget-item">
+                    <div class="budget-label">Your Budget</div>
+                    <div class="budget-amount budget-your">$1,500</div>
+                </div>
+                <div class="budget-item">
+                    <div class="budget-label">Package Price</div>
+                    <div class="budget-amount budget-package">$1,299</div>
+                </div>
+                <div class="budget-item">
+                    <div class="budget-label">Remaining</div>
+                    <div class="budget-amount budget-difference">+$201</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="booking-form">
+            <h3>Customize Your Package</h3>
+            <form id="packageForm" action="book.html" method="GET">
+                <div class="form-group">
+                    <label for="room-type">Room Type</label>
+                    <select id="room-type" name="room-type">
+                        <option value="standard" selected>Standard Room (Included)</option>
+                        <option value="deluxe">Deluxe Room (+$150)</option>
+                        <option value="suite">Junior Suite (+$300)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="insurance">Travel Insurance</label>
+                    <select id="insurance" name="insurance">
+                        <option value="none" selected>No Insurance</option>
+                        <option value="basic">Basic Coverage (+$49)</option>
+                        <option value="premium">Premium Coverage (+$99)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn">
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i> Proceed to Booking
+                </button>
+            </form>
+        </div>
+        
+        <div class="footer-links">
+            <a href="search-results.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Back to Results</a>
+            <a href="index.html"><i class="fas fa-search" aria-hidden="true"></i> New Search</a>
+        </div>
+        
+        <p class="copyright">© 2025 Tourly. All rights reserved. Crafted with <i class="fas fa-heart" aria-hidden="true" style="color: #e74c3c;"></i> for travelers.</p>
+    </div>
+
+    <script>
+        // Dynamic price calculation could be added here
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('packageForm');
+            
+            // Focus first select element for keyboard users
+            document.getElementById('room-type').focus();
+            
+            // Example of dynamic price update (would need more complete implementation)
+            const roomSelect = document.getElementById('room-type');
+            const insuranceSelect = document.getElementById('insurance');
+            
+            function updatePrice() {
+                // This would connect to your pricing system
+                console.log('Selection changed - would update price here');
+            }
+            
+            roomSelect.addEventListener('change', updatePrice);
+            insuranceSelect.addEventListener('change', updatePrice);
+        });
+    </script>
+</body>
+</html>

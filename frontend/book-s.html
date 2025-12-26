@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Santorini Booking | Tourly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --santorini-blue: hsl(214, 72%, 33%);
+            --gold-accent: hsl(45, 100%, 60%);
+            --light-blue: hsl(214, 60%, 95%);
+            --white: #ffffff;
+            --success-green: hsl(120, 65%, 50%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-blue);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Progress Steps */
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+        
+        .progress-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #ddd;
+            z-index: -1;
+        }
+        
+        .progress {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--gold-accent);
+            z-index: -1;
+            transition: width 0.3s ease;
+        }
+        
+        .step {
+            width: 40px;
+            height: 40px;
+            background: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .step.active {
+            background: var(--gold-accent);
+            color: var(--santorini-blue);
+        }
+        
+        .step.completed {
+            background: var(--success-green);
+            color: white;
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            color: #666;
+            white-space: nowrap;
+        }
+        
+        /* Form Steps */
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Common Form Styles */
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .form-header h2 {
+            color: var(--santorini-blue);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--santorini-blue);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--santorini-blue);
+            box-shadow: 0 0 0 3px rgba(33, 107, 165, 0.1);
+        }
+        
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        
+        /* Room Selection */
+        .room-card {
+            display: flex;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .room-card:hover {
+            border-color: var(--santorini-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .room-card.selected {
+            border: 2px solid var(--gold-accent);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .room-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .room-details {
+            padding: 1rem;
+            flex-grow: 1;
+        }
+        
+        .room-title {
+            font-weight: 600;
+            color: var(--santorini-blue);
+            margin-bottom: 0.5rem;
+        }
+        
+        .room-price {
+            font-weight: 700;
+            color: var(--santorini-blue);
+            margin-top: 0.5rem;
+        }
+        
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0.5rem 0;
+        }
+        
+        .room-feature {
+            background: var(--light-blue);
+            color: var(--santorini-blue);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .room-feature i {
+            margin-right: 5px;
+            font-size: 0.7rem;
+        }
+        
+        /* Excursion Add-ons */
+        .excursion-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .excursion-card:hover {
+            border-color: var(--santorini-blue);
+        }
+        
+        .excursion-card.selected {
+            border: 2px solid var(--gold-accent);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .excursion-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .excursion-title {
+            font-weight: 600;
+            color: var(--santorini-blue);
+        }
+        
+        .excursion-price {
+            font-weight: 700;
+            color: var(--santorini-blue);
+        }
+        
+        .excursion-details {
+            display: flex;
+            align-items: center;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .excursion-details i {
+            margin-right: 5px;
+            color: var(--gold-accent);
+        }
+        
+        /* Flight Options */
+        .flight-option {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .flight-option:hover {
+            border-color: var(--santorini-blue);
+        }
+        
+        .flight-option.selected {
+            border: 2px solid var(--gold-accent);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .flight-airline {
+            font-weight: 600;
+            color: var(--santorini-blue);
+        }
+        
+        .flight-price {
+            font-weight: 700;
+            color: var(--santorini-blue);
+        }
+        
+        .flight-details {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .flight-time {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .flight-duration {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .flight-stops {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        
+        /* Payment Section */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .payment-method {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            border-color: var(--santorini-blue);
+        }
+        
+        .payment-method.selected {
+            border: 2px solid var(--gold-accent);
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--santorini-blue);
+        }
+        
+        .payment-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .card-element {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Summary Section */
+        .booking-summary {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--santorini-blue);
+        }
+        
+        /* Navigation Buttons */
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        
+        .btn-prev {
+            background: #eee;
+            color: #666;
+        }
+        
+        .btn-prev:hover {
+            background: #ddd;
+        }
+        
+        .btn-next, .btn-submit {
+            background: var(--gold-accent);
+            color: var(--santorini-blue);
+        }
+        
+        .btn-next:hover, .btn-submit:hover {
+            background: hsl(45, 100%, 55%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Confirmation Screen */
+        .confirmation-screen {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .confirmation-icon {
+            font-size: 5rem;
+            color: var(--success-green);
+            margin-bottom: 1.5rem;
+        }
+        
+        .confirmation-screen h2 {
+            color: var(--santorini-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .confirmation-screen p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .btn-home {
+            background: var(--santorini-blue);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-home:hover {
+            background: hsl(214, 72%, 25%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .room-card {
+                flex-direction: column;
+            }
+            
+            .room-image {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .flight-details {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .step-label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Use your styled header here) -->
+    
+    <div class="container">
+        <!-- Progress Steps -->
+        <div class="progress-container">
+            <div class="progress" id="progress"></div>
+            <div class="step active" data-step="1">
+                1
+                <span class="step-label">Your Details</span>
+            </div>
+            <div class="step" data-step="2">
+                2
+                <span class="step-label">Accommodation</span>
+            </div>
+            <div class="step" data-step="3">
+                3
+                <span class="step-label">Flights</span>
+            </div>
+            <div class="step" data-step="4">
+                4
+                <span class="step-label">Experiences</span>
+            </div>
+            <div class="step" data-step="5">
+                5
+                <span class="step-label">Payment</span>
+            </div>
+        </div>
+        
+        <!-- Step 1: Personal Details -->
+        <form id="bookingForm">
+            <div class="form-step active" id="step-1">
+                <div class="form-header">
+                    <h2>Personal Information</h2>
+                    <p>Tell us about yourself to personalize your experience</p>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="travelDate">Preferred Travel Date</label>
+                        <input type="date" id="travelDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelers">Number of Travelers</label>
+                        <select id="travelers" class="form-control" required>
+                            <option value="">Select...</option>
+                            <option value="1">1 Traveler</option>
+                            <option value="2">2 Travelers</option>
+                            <option value="3">3 Travelers</option>
+                            <option value="4">4 Travelers</option>
+                            <option value="4+">More than 4</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <div></div> <!-- Empty div for spacing -->
+                    <button type="button" class="btn btn-next" onclick="nextStep(2)">Next: Accommodation</button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Accommodation -->
+            <div class="form-step" id="step-2">
+                <div class="form-header">
+                    <h2>Choose Your Accommodation</h2>
+                    <p>Select your perfect Santorini stay</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Room Type</label>
+                    
+                    <!-- Room Option 1 -->
+                    <div class="room-card" onclick="selectRoom(this, 'caldera')">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Caldera View Suite" class="room-image">
+                        <div class="room-details">
+                            <h3 class="room-title">Caldera View Suite</h3>
+                            <div class="room-features">
+                                <span class="room-feature"><i class="fas fa-bed"></i> King Bed</span>
+                                <span class="room-feature"><i class="fas fa-hot-tub"></i> Jacuzzi</span>
+                                <span class="room-feature"><i class="fas fa-umbrella-beach"></i> Caldera View</span>
+                            </div>
+                            <p>Luxury suite with private balcony overlooking the volcano. Includes king bed and jacuzzi.</p>
+                            <p class="room-price">$350/night</p>
+                        </div>
+                        <div class="room-select">
+                            <input type="radio" name="roomType" value="caldera" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Room Option 2 -->
+                    <div class="room-card" onclick="selectRoom(this, 'premium')">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Premium Sea View" class="room-image">
+                        <div class="room-details">
+                            <h3 class="room-title">Premium Sea View</h3>
+                            <div class="room-features">
+                                <span class="room-feature"><i class="fas fa-bed"></i> Queen Bed</span>
+                                <span class="room-feature"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="room-feature"><i class="fas fa-swimming-pool"></i> Pool Access</span>
+                            </div>
+                            <p>Elegant room with panoramic sea views. Queen bed and modern amenities.</p>
+                            <p class="room-price">$275/night</p>
+                        </div>
+                        <div class="room-select">
+                            <input type="radio" name="roomType" value="premium">
+                        </div>
+                    </div>
+                    
+                    <!-- Room Option 3 -->
+                    <div class="room-card" onclick="selectRoom(this, 'standard')">
+                        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Standard Room" class="room-image">
+                        <div class="room-details">
+                            <h3 class="room-title">Standard Room</h3>
+                            <div class="room-features">
+                                <span class="room-feature"><i class="fas fa-bed"></i> Queen Bed</span>
+                                <span class="room-feature"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="room-feature"><i class="fas fa-coffee"></i> Breakfast</span>
+                            </div>
+                            <p>Comfortable room with all essential amenities. Perfect for budget-conscious travelers.</p>
+                            <p class="room-price">$190/night</p>
+                        </div>
+                        <div class="room-select">
+                            <input type="radio" name="roomType" value="standard">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="specialRequests">Special Accommodation Requests</label>
+                    <textarea id="specialRequests" class="form-control" rows="4" placeholder="Dietary restrictions, accessibility needs, etc."></textarea>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(1)">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(3)">Next: Flight Options</button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Flight Options -->
+            <div class="form-step" id="step-3">
+                <div class="form-header">
+                    <h2>Select Your Flight</h2>
+                    <p>Choose from our partnered airlines for the best rates</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Available Flights</label>
+                    
+                    <!-- Flight Option 1 -->
+                    <div class="flight-option" onclick="selectFlight(this, 'flight1')">
+                        <div class="flight-header">
+                            <span class="flight-airline">Aegean Airlines</span>
+                            <span class="flight-price">$589 roundtrip</span>
+                        </div>
+                        <div class="flight-details">
+                            <div>
+                                <div class="flight-time">12:30 PM</div>
+                                <div>Athens (ATH)</div>
+                            </div>
+                            <div class="flight-duration">
+                                <i class="fas fa-plane"></i> 50 min
+                            </div>
+                            <div>
+                                <div class="flight-time">1:20 PM</div>
+                                <div>Santorini (JTR)</div>
+                            </div>
+                        </div>
+                        <div class="flight-stops">Direct flight • Economy Class</div>
+                        <input type="radio" name="flightOption" value="flight1" required>
+                    </div>
+                    
+                    <!-- Flight Option 2 -->
+                    <div class="flight-option" onclick="selectFlight(this, 'flight2')">
+                        <div class="flight-header">
+                            <span class="flight-airline">Olympic Air</span>
+                            <span class="flight-price">$649 roundtrip</span>
+                        </div>
+                        <div class="flight-details">
+                            <div>
+                                <div class="flight-time">3:15 PM</div>
+                                <div>Athens (ATH)</div>
+                            </div>
+                            <div class="flight-duration">
+                                <i class="fas fa-plane"></i> 50 min
+                            </div>
+                            <div>
+                                <div class="flight-time">4:05 PM</div>
+                                <div>Santorini (JTR)</div>
+                            </div>
+                        </div>
+                        <div class="flight-stops">Direct flight • Premium Economy</div>
+                        <input type="radio" name="flightOption" value="flight2">
+                    </div>
+                    
+                    <!-- Flight Option 3 -->
+                    <div class="flight-option" onclick="selectFlight(this, 'flight3')">
+                        <div class="flight-header">
+                            <span class="flight-airline">Sky Express</span>
+                            <span class="flight-price">$529 roundtrip</span>
+                        </div>
+                        <div class="flight-details">
+                            <div>
+                                <div class="flight-time">9:45 AM</div>
+                                <div>Athens (ATH)</div>
+                            </div>
+                            <div class="flight-duration">
+                                <i class="fas fa-plane"></i> 50 min
+                            </div>
+                            <div>
+                                <div class="flight-time">10:35 AM</div>
+                                <div>Santorini (JTR)</div>
+                            </div>
+                        </div>
+                        <div class="flight-stops">Direct flight • Economy Class</div>
+                        <input type="radio" name="flightOption" value="flight3">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="flightRequests">Special Flight Requests</label>
+                    <textarea id="flightRequests" class="form-control" rows="3" placeholder="Seat preferences, meal requirements, etc."></textarea>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(2)">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(4)">Next: Experiences</button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Excursion Add-ons -->
+            <div class="form-step" id="step-4">
+                <div class="form-header">
+                    <h2>Enhance Your Experience</h2>
+                    <p>Add these unforgettable Santorini activities to your trip</p>
+                </div>
+                
+                <div class="form-group">
+                    <label>Recommended Excursions</label>
+                    
+                    <!-- Excursion 1 -->
+                    <div class="excursion-card" onclick="toggleExcursion(this, 'sunset-cruise')">
+                        <div class="excursion-header">
+                            <span class="excursion-title">Sunset Catamaran Cruise</span>
+                            <span class="excursion-price">$89 per person</span>
+                        </div>
+                        <p>3-hour luxury cruise around the caldera with dinner and unlimited drinks. Witness the famous Santorini sunset from the water.</p>
+                        <div class="excursion-details">
+                            <i class="fas fa-clock"></i> Evening | <i class="fas fa-utensils"></i> Dinner included | <i class="fas fa-swimmer"></i> Swimming stops
+                        </div>
+                        <input type="checkbox" name="excursions" value="sunset-cruise" style="display: none;">
+                    </div>
+                    
+                    <!-- Excursion 2 -->
+                    <div class="excursion-card" onclick="toggleExcursion(this, 'wine-tour')">
+                        <div class="excursion-header">
+                            <span class="excursion-title">Volcanic Wine Tour</span>
+                            <span class="excursion-price">$65 per person</span>
+                        </div>
+                        <p>Visit 3 premium wineries and taste unique volcanic wines with expert sommeliers. Includes local cheese pairings.</p>
+                        <div class="excursion-details">
+                            <i class="fas fa-clock"></i> Afternoon | <i class="fas fa-wine-glass-alt"></i> 12+ tastings | <i class="fas fa-bus"></i> Transportation
+                        </div>
+                        <input type="checkbox" name="excursions" value="wine-tour" style="display: none;">
+                    </div>
+                    
+                    <!-- Excursion 3 -->
+                    <div class="excursion-card" onclick="toggleExcursion(this, 'akrotiri-tour')">
+                        <div class="excursion-header">
+                            <span class="excursion-title">Ancient Akrotiri Guided Tour</span>
+                            <span class="excursion-price">$45 per person</span>
+                        </div>
+                        <p>Explore the "Minoan Pompeii" with an archaeologist guide. Discover the best-preserved prehistoric city in the Mediterranean.</p>
+                        <div class="excursion-details">
+                            <i class="fas fa-clock"></i> Morning | <i class="fas fa-history"></i> 2-hour tour | <i class="fas fa-graduation-cap"></i> Expert guide
+                        </div>
+                        <input type="checkbox" name="excursions" value="akrotiri-tour" style="display: none;">
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(3)">Previous</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep(5)">Next: Payment</button>
+                </div>
+            </div>
+            
+            <!-- Step 5: Payment -->
+            <div class="form-step" id="step-5">
+                <div class="form-header">
+                    <h2>Complete Your Booking</h2>
+                    <p>Review your trip details and enter payment information</p>
+                </div>
+                
+                <div class="booking-summary">
+                    <h3 style="color: var(--santorini-blue); margin-bottom: 1.5rem;">Your Santorini Getaway</h3>
+                    
+                    <div class="summary-item">
+                        <span>8 Nights Accommodation</span>
+                        <span>$1,512</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Flight (Athens to Santorini)</span>
+                        <span>$589</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Sunset Catamaran Cruise</span>
+                        <span>$178</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Volcanic Wine Tour</span>
+                        <span>$130</span>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <span>Taxes & Fees</span>
+                        <span>$98</span>
+                    </div>
+                    
+                    <div class="summary-item summary-total">
+                        <span>Total</span>
+                        <span>$2,507</span>
+                    </div>
+                </div>
+                
+                <div class="payment-form">
+                    <h3 style="color: var(--santorini-blue); margin-bottom: 1.5rem;">Payment Method</h3>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method selected" onclick="selectPayment(this, 'credit')">
+                            <div class="payment-icon">
+                                <i class="far fa-credit-card"></i>
+                            </div>
+                            <p>Credit Card</p>
+                            <input type="radio" name="paymentMethod" value="credit" checked style="display: none;">
+                        </div>
+                        
+                        <div class="payment-method" onclick="selectPayment(this, 'paypal')">
+                            <div class="payment-icon">
+                                <i class="fab fa-paypal"></i>
+                            </div>
+                            <p>PayPal</p>
+                            <input type="radio" name="paymentMethod" value="paypal" style="display: none;">
+                        </div>
+                        
+                        <div class="payment-method" onclick="selectPayment(this, 'bank')">
+                            <div class="payment-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <p>Bank Transfer</p>
+                            <input type="radio" name="paymentMethod" value="bank" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div id="credit-card-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardName">Name on Card</label>
+                                <input type="text" id="cardName" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" class="form-control" placeholder="123" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="checkbox" id="termsAgree" required>
+                        <label for="termsAgree" style="display: inline; font-weight: normal;">I agree to the <a href="#" style="color: var(--santorini-blue);">terms and conditions</a> and <a href="#" style="color: var(--santorini-blue);">privacy policy</a></label>
+                    </div>
+                </div>
+                
+                <div class="form-navigation">
+                    <button type="button" class="btn btn-prev" onclick="prevStep(4)">Previous</button>
+                    <button type="submit" class="btn btn-submit">Complete Booking</button>
+                </div>
+            </div>
+        </form>
+        
+        <!-- Confirmation Screen (Hidden Initially) -->
+        <div class="confirmation-screen" id="confirmation" style="display: none;">
+            <div class="confirmation-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Booking Confirmed!</h2>
+            <p>Thank you for booking your Santorini dream vacation with Tourly. We've sent all the details to your email address. Our travel concierge will contact you within 24 hours to finalize your itinerary.</p>
+            <a href="index.html" class="btn-home">Return to Homepage</a>
+        </div>
+    </div>
+    
+    <!-- Footer (Use your styled footer here) -->
+    
+    <script>
+        // Form Navigation
+        let currentStep = 1;
+        const totalSteps = 5;
+        
+        function updateProgress() {
+            const progress = document.getElementById('progress');
+            const percentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            progress.style.width = percentage + '%';
+            
+            document.querySelectorAll('.step').forEach((step, index) => {
+                if (index + 1 < currentStep) {
+                    step.classList.remove('active');
+                    step.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('completed');
+                } else {
+                    step.classList.remove('active', 'completed');
+                }
+            });
+        }
+        
+        function nextStep(step) {
+            // Validate current step before proceeding
+            if (validateStep(currentStep)) {
+                document.getElementById(`step-${currentStep}`).classList.remove('active');
+                currentStep = step;
+                document.getElementById(`step-${currentStep}`).classList.add('active');
+                updateProgress();
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        function prevStep(step) {
+            document.getElementById(`step-${currentStep}`).classList.remove('active');
+            currentStep = step;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+        
+        function validateStep(step) {
+            // Simple validation - in a real app you would validate all required fields
+            if (step === 1) {
+                const firstName = document.getElementById('firstName').value;
+                const email = document.getElementById('email').value;
+                if (!firstName || !email) {
+                    alert('Please fill in all required fields');
+                    return false;
+                }
+            }
+            return true;
+        }
+        
+        // Room Selection
+        function selectRoom(element, value) {
+            document.querySelectorAll('.room-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.querySelector(`input[value="${value}"]`).checked = true;
+        }
+        
+        // Flight Selection
+        function selectFlight(element, value) {
+            document.querySelectorAll('.flight-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.querySelector(`input[value="${value}"]`).checked = true;
+        }
+        
+        // Excursion Selection
+        function toggleExcursion(element, value) {
+            element.classList.toggle('selected');
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+        }
+        
+        // Payment Method Selection
+        function selectPayment(element, value) {
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.querySelector(`input[value="${value}"]`).checked = true;
+            
+            // Show/hide payment forms
+            if (value === 'credit') {
+                document.getElementById('credit-card-form').style.display = 'block';
+            } else {
+                document.getElementById('credit-card-form').style.display = 'none';
+            }
+        }
+        
+        // Form Submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real app, you would process payment here
+            // For demo purposes, we'll just show the confirmation
+            
+            // Hide all steps
+            document.querySelectorAll('.form-step').forEach(step => {
+                step.style.display = 'none';
+            });
+            
+            // Show confirmation
+            document.getElementById('confirmation').style.display = 'block';
+            
+            // Reset progress
+            document.getElementById('progress').style.width = '0%';
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active', 'completed');
+            });
+            
+            window.scrollTo(0, 0);
+        });
+        
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>

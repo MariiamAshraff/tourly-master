@@ -1,0 +1,45 @@
+/* =======================
+   Styles for Modal
+   ======================= */
+
+/* تصميم النموذج المنبثق */
+.modal {
+    display: none; /* إخفاء النموذج عند البداية */
+    position: fixed; /* مثبت في الصفحة */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* خلفية داكنة شفافة */
+    align-items: center; /* محاذاة في الوسط عموديًا */
+    justify-content: center; /* محاذاة في الوسط أفقيًا */
+    z-index: 9999; /* التأكد من أن النموذج يظهر فوق كل العناصر */
+  }
+  
+  /* محتوى النموذج */
+  .modal-content {
+    background: white; /* خلفية بيضاء */
+    padding: 20px;
+    border-radius: 10px; /* حواف دائرية */
+    text-align: center;
+    width: 300px;
+    max-width: 90%; /* تحديد الحد الأقصى للعرض */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* إضافة ظل خفيف حول المحتوى */
+  }
+  
+  /* زر غلق النموذج */
+  .modal-close {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1rem;
+    margin-top: 15px;
+  }
+  
+  .modal-close:hover {
+    background-color: #2980b9; /* تغيير اللون عند التمرير */
+  }
+  

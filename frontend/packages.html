@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Travel Packages</title>
+    <style>
+        /* Modern CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Vibrant Color Scheme */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #f72585;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4cc9f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7ff;
+        }
+
+        /* Header with Gradient */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-size: 1rem;
+            background: white url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%236c757d" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/></svg>') no-repeat 20px center;
+            padding-left: 50px;
+            transition: all 0.3s ease;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            box-shadow: 0 4px 16px rgba(67, 97, 238, 0.2);
+        }
+
+        /* Package Cards Grid */
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Enhanced Card Design */
+        .package-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+        }
+
+        .package-image {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 4px solid var(--accent);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .destination {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .package-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .package-description {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 1rem 0;
+            display: block;
+        }
+
+        /* Modern Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(67, 97, 238, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Badge for Popular Packages */
+        .popular-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(247, 37, 133, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .packages-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Discover Your Dream Vacation</h1>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search destinations, packages...">
+    </div>
+
+    <div class="packages-container">
+        <!-- Santorini Package -->
+        <div class="package-card">
+            <div class="popular-badge">Most Popular</div>
+            <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Santorini" class="package-image">
+
+            <div class="card-content">
+                <h2 class="destination">Santorini</h2>
+                <h3 class="package-title">Island's Weekend Getaway</h3>
+                <p class="package-description">Experience blue domes, caldera views, and charming Greek island vibes. Includes 4-star hotel and sunset cruise.</p>
+                <span class="price">$700</span>
+                <div class="button-group">
+                    <button class="btn btn-primary">Book Now</button>
+                    <button class="btn btn-outline">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bali Package -->
+        <div class="package-card">
+            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bali" class="package-image">
+            <div class="card-content">
+                <h2 class="destination">Bali</h2>
+                <h3 class="package-title">Tropical Paradise Escape</h3>
+                <p class="package-description">Lush jungles, pristine beaches, and vibrant culture. Includes private villa and temple tours.</p>
+                <span class="price">$950</span>
+                <div class="button-group">
+                    <button class="btn btn-primary">Book Now</button>
+                    <button class="btn btn-outline">View Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Abu Dhabi Package -->
+        <div class="package-card">
+            <img src="https://images.pexels.com/photos/3787839/pexels-photo-3787839.jpeg" alt="Dubai" class="package-image">
+            <div class="card-content">
+                <h2 class="destination">Dubai</h2>
+                <h3 class="package-title">Luxury City Experience</h3>
+                <p class="package-description">Enjoy the breathtaking views of Dubai's modern architecture and exciting adventures.</p>
+                <span class="price">$1500</span>
+                <div class="button-group">
+                    <button class="btn btn-primary">Book Now</button>
+                    <button class="btn btn-outline">View Details</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Thailand Package -->
+        <div class="package-card">
+            <div class="popular-badge">Best Value</div>
+            <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Thailand" class="package-image">
+            <div class="card-content">
+                <h2 class="destination">Thailand</h2>
+                <h3 class="package-title">Cultural Journey</h3>
+                <p class="package-description">Explore ancient temples, floating markets, and tropical islands. Includes Thai cooking class.</p>
+                <span class="price">$850</span>
+                <div class="button-group">
+                    <button class="btn btn-primary">Book Now</button>
+                    <button class="btn btn-outline">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Interactive Elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search Functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const cards = document.querySelectorAll('.package-card');
+                
+                cards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    card.style.display = text.includes(searchTerm) ? 'block' : 'none';
+                });
+            });
+
+            // Button Interactions
+            document.querySelectorAll('.btn-primary').forEach(button => {
+                button.addEventListener('click', function() {
+                    const package = this.closest('.package-card').querySelector('.package-title').textContent;
+                    alert(`🚀 Ready to book: ${package}\n\n(Would redirect to booking form in live site)`);
+                });
+            });
+
+            document.querySelectorAll('.btn-outline').forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = this.closest('.package-card');
+                    const destination = card.querySelector('.destination').textContent;
+                    const title = card.querySelector('.package-title').textContent;
+                    const price = card.querySelector('.price').textContent;
+                    const desc = card.querySelector('.package-description').textContent;
+                    
+                    alert(`✨ ${destination} - ${title}\n\n💰 ${price}\n\n📝 ${desc}\n\n(Full details page would load in live site)`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

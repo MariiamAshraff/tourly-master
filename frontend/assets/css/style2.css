@@ -1,0 +1,117 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: url('./assets/images/blurred-background.jpg') no-repeat center center/cover;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* Header Styles */
+.header {
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 20px 0;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 120px;
+}
+
+.navbar {
+    list-style-type: none;
+    display: flex;
+}
+
+.navbar-list {
+    display: flex;
+    gap: 20px;
+}
+
+.navbar-link {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.navbar-link:hover {
+    color: #ff7f50;
+}
+
+/* Main Content Section */
+.about-section {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 80px 0;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.section-description {
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.cta-btn-group {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #ff7f50;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #ff6347;
+}
+
+.btn-secondary {
+    background-color: #fff;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #f1f1f1;
+}
+
+/* Footer Section */
+.footer {
+    background-color: #333;
+    padding: 20px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 1rem;
+}
+

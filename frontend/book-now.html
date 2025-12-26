@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Perfect Trip | Tourly</title>
+    <style>
+        :root {
+            --bright-navy-blue: hsl(214, 40%, 20%);
+            --spanish-gray: hsl(0, 0%, 60%);
+            --black-coral: hsl(225, 8%, 42%);
+            --oxford-blue: hsl(208, 97%, 12%);
+            --yale-blue: hsl(214, 72%, 33%);
+            --blue-ncs: hsl(197, 92%, 30%);
+            --soft-white: hsl(0, 0%, 96%);
+            --pure-white: hsl(0, 0%, 100%);
+            --error-red: hsl(0, 70%, 50%);
+            --focus-outline: 3px solid hsl(214, 90%, 60%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--soft-white);
+            color: var(--bright-navy-blue);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: var(--oxford-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--blue-ncs);
+            border-radius: 2px;
+        }
+        
+        h2 {
+            color: var(--yale-blue);
+            font-size: 1.5rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+        
+        .booking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--blue-ncs);
+            color: var(--pure-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 3px solid var(--pure-white);
+            box-shadow: 0 0 5px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--oxford-blue);
+            transform: scale(1.1);
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 24px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: var(--blue-ncs);
+            z-index: 0;
+            opacity: 0.2;
+        }
+        
+        .booking-form {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-top: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--bright-navy-blue);
+        }
+        
+        .hint {
+            font-size: 0.8rem;
+            color: var(--spanish-gray);
+            margin-top: 0.3rem;
+            display: block;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--spanish-gray);
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: var(--focus-outline);
+            border-color: var(--blue-ncs);
+        }
+        
+        input.error, select.error {
+            border-color: var(--error-red);
+        }
+        
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+        
+        input[type="date"] {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: var(--pure-white);
+            border: 1px solid var(--spanish-gray);
+            padding: 0.8rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            color: var(--bright-navy-blue);
+            width: 100%;
+            box-sizing: border-box;
+            cursor: pointer;
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            background: url('https://cdn-icons-png.flaticon.com/512/747/747310.png') no-repeat center;
+            background-size: 20px 20px;
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .btn {
+            background-color: var(--blue-ncs);
+            color: var(--pure-white);
+            border: none;
+            padding: 1rem;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover, .btn:focus {
+            background-color: var(--yale-blue);
+            transform: translateY(-2px);
+            outline: none;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3rem 0 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--blue-ncs);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+            padding: 0.5rem;
+        }
+        
+        .footer-links a:hover, .footer-links a:focus {
+            color: var(--yale-blue);
+            text-decoration: underline;
+            outline: none;
+        }
+        
+        .copyright {
+            color: var(--spanish-gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .booking-steps {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .step {
+                flex: 0 0 calc(50% - 0.5rem);
+                margin-bottom: 1rem;
+            }
+            
+            .step-line {
+                display: none;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            
+            .btn:hover, .btn:focus {
+                transform: none;
+            }
+            
+            .step.active .step-number {
+                transform: none;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Find Your Perfect Trip</h1>
+        <h2>Tell us about your dream vacation</h2>
+
+        <div class="booking-steps">
+            <div class="step-line"></div>
+            <div class="step active">
+                <div class="step-number">1</div>
+                <div>Search</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>Select</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>Book</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>Enjoy</div>
+            </div>
+        </div>
+
+        <div class="booking-form">
+            <form id="tripForm" action="search-results.html" method="GET" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination" name="destination" required>
+                            <option value="">Select destination</option>
+                            <option value="paris">Paris, France</option>
+                            <option value="tokyo">Tokyo, Japan</option>
+                            <option value="new-york">New York, USA</option>
+                            <option value="rome">Rome, Italy</option>
+                            <option value="bali">Bali, Indonesia</option>
+                        </select>
+                        <div class="error-message">Please select a destination</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="trip-type">Trip Type</label>
+                        <select id="trip-type" name="trip-type" required>
+                            <option value="">Select trip type</option>
+                            <option value="vacation">Vacation</option>
+                            <option value="business">Business</option>
+                            <option value="honeymoon">Honeymoon</option>
+                            <option value="adventure">Adventure</option>
+                        </select>
+                        <div class="error-message">Please select a trip type</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="check-in">Check In</label>
+                        <input type="date" id="check-in" name="check-in" required min="">
+                        <div class="error-message">Please select a valid check-in date</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="check-out">Check Out</label>
+                        <input type="date" id="check-out" name="check-out" required>
+                        <div class="error-message">Please select a valid check-out date</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="adults">Adults</label>
+                        <select id="adults" name="adults" required>
+                            <option value="1">1 Adult</option>
+                            <option value="2" selected>2 Adults</option>
+                            <option value="3">3 Adults</option>
+                            <option value="4">4 Adults</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="children">Children</label>
+                        <select id="children" name="children">
+                            <option value="0" selected>No Children</option>
+                            <option value="1">1 Child</option>
+                            <option value="2">2 Children</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget ($)</label>
+                    <input type="number" id="budget" name="budget" placeholder="Enter your total trip budget" min="100" required>
+                    <span class="hint">Minimum $100. This is your total trip budget.</span>
+                    <div class="error-message">Please enter a valid budget (minimum $100)</div>
+                </div>
+
+                <button type="submit" class="btn">
+                    <i class="fas fa-search" aria-hidden="true"></i> Search Packages
+                </button>
+            </form>
+        </div>
+
+        <footer>
+            <nav aria-label="Footer navigation">
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-home" aria-hidden="true"></i> Home</a>
+                    <a href="contact.html"><i class="fas fa-envelope" aria-hidden="true"></i> Contact Us</a>
+                    <a href="about-tourly.html"><i class="fas fa-info-circle" aria-hidden="true"></i> About Tourly</a>
+                </div>
+            </nav>
+            <p class="copyright">© 2025 Tourly. All rights reserved. Crafted with <i class="fas fa-heart" aria-hidden="true" style="color: #e74c3c;"></i> for travelers.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Set minimum date to today for check-in
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('check-in').min = today;
+            
+            // Auto-focus first field
+            document.getElementById('destination').focus();
+            
+            // Form validation
+            const form = document.getElementById('tripForm');
+            
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                
+                // Clear previous errors
+                document.querySelectorAll('.error').forEach(el => {
+                    el.classList.remove('error');
+                });
+                document.querySelectorAll('.error-message').forEach(el => {
+                    el.style.display = 'none';
+                });
+                
+                // Validate required fields
+                const requiredFields = form.querySelectorAll('[required]');
+                requiredFields.forEach(field => {
+                    if (!field.value) {
+                        field.classList.add('error');
+                        const errorMsg = field.parentElement.querySelector('.error-message');
+                        if (errorMsg) errorMsg.style.display = 'block';
+                        isValid = false;
+                        
+                        // Focus first invalid field
+                        if (isValid === false) {
+                            field.focus();
+                            isValid = null; // Prevents changing back to true
+                        }
+                    }
+                });
+                
+                // Validate dates
+                const checkIn = document.getElementById('check-in');
+                const checkOut = document.getElementById('check-out');
+                
+                if (checkIn.value && checkOut.value && checkIn.value > checkOut.value) {
+                    checkIn.classList.add('error');
+                    checkOut.classList.add('error');
+                    checkOut.parentElement.querySelector('.error-message').textContent = 'Check-out must be after check-in';
+                    checkOut.parentElement.querySelector('.error-message').style.display = 'block';
+                    isValid = false;
+                    checkOut.focus();
+                }
+                
+                // Validate budget
+                const budget = document.getElementById('budget');
+                if (budget.value && parseInt(budget.value) < 100) {
+                    budget.classList.add('error');
+                    budget.parentElement.querySelector('.error-message').style.display = 'block';
+                    isValid = false;
+                    budget.focus();
+                }
+                
+                if (!isValid) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Real-time validation for budget
+            document.getElementById('budget').addEventListener('input', function() {
+                if (this.value && parseInt(this.value) < 100) {
+                    this.classList.add('error');
+                    this.parentElement.querySelector('.error-message').style.display = 'block';
+                } else {
+                    this.classList.remove('error');
+                    this.parentElement.querySelector('.error-message').style.display = 'none';
+                }
+            });
+            
+            // Real-time date validation
+            document.getElementById('check-in').addEventListener('change', function() {
+                document.getElementById('check-out').min = this.value;
+            });
+        });
+    </script>
+</body>
+</html>
